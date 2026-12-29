@@ -6,7 +6,7 @@ A simple to-do list with permanent local storage 🚀
 
 ### GH Pages 🐱
 
-https://todo.ultirequiem.com
+https://todo.ultirequiem.xyz
 
 ### Cloudflare Pages 👷‍♀️
 

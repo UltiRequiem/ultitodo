@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
-      - run: pnpm install --frozen-lockfile && pnpm run build && echo todo.ultirequiem.com >> public/CNAME
+      - run: pnpm install --frozen-lockfile && pnpm run build && echo todo.ultirequiem.xyz >> public/CNAME
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   const [date, madeDate] = [new Date().getUTCFullYear(), 2022];
   const copyrightYear = date <= madeDate ? madeDate : `${madeDate}-${date}`;
 </script>

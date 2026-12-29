@@ -1,6 +1,6 @@
 export const storeKey = "ultitodos";
 
-const store = JSON.parse(localStorage.getItem(storeKey));
+const store = JSON.parse(localStorage.getItem(storeKey) ?? "null");
 
 const data =
   Array.isArray(store) && store.length >= 1

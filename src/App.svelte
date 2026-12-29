@@ -1,9 +1,9 @@
-<script lang="ts" type="module">
+<script lang="ts">
   import todos, { storeKey } from "./store";
   import Footer from "./components/Footer.svelte";
 
-  let newItem = "";
-  let todoList = todos;
+  let newItem = $state("");
+  let todoList = $state(todos);
 
   function updateLocalStorage() {
     localStorage.setItem(storeKey, JSON.stringify(todoList));
@@ -22,7 +22,6 @@
 
   function removeFromList(index: number) {
     todoList.splice(index, 1);
-    todoList = todoList;
     updateLocalStorage();
   }
 </script>
@@ -33,14 +32,14 @@
     <input
       bind:value={newItem}
       class="bordered"
-      on:keypress={onKeyPress}
+      onkeypress={onKeyPress}
       type="text"
       placeholder="Add a new task"
     />
-    <button class="bordered" on:click={updateList}>Add</button>
+    <button class="bordered" onclick={updateList}>Add</button>
   </div>
   <div class="items_container">
-    {#each todoList as item, index}
+    {#each todoList as item, index (item)}
       <div
         class="item_container"
         style="border-color:{item.status ? 'blue' : 'lightseagreen'}"
@@ -54,8 +53,8 @@
             <input type="checkbox" bind:checked={item.status} />
             <span>Done</span>
           </div>
-          <span id="delete" on:click={() => removeFromList(index)}
-            >Remove ❌</span
+          <button id="delete" type="button" onclick={() => removeFromList(index)}
+            >Remove ❌</button
           >
         </div>
       </div>
@@ -66,6 +65,14 @@
 </main>
 
 <style>
+  #delete {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
   h1 {
     border-bottom: 10px solid #f9dd94;
   }

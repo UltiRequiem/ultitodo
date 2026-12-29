@@ -6,7 +6,7 @@
 <footer>
   <p>
     © {copyrightYear}
-    <a href="https://ultirequiem.com">Eliaz Bobadilla (a.k.a UltiRequiem) </a>
+    <a href="https://ultirequiem.xyz">Eliaz Bobadilla (a.k.a UltiRequiem) </a>
   </p>
 </footer>
 
